@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Gift</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'poppins';
+        }  
+header {
+    background-color: #fff;
+    height:300px;
+}
+
+.navbar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    flex-wrap: wrap;
+}
+.logo-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Optional: if you want the logo to be round */
+    margin-top: 5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.nav-links li a {
+    color: black;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+/* Double color change on hover */
+.nav-links li a:hover {
+    color: #007bff; /* First hover color */
+    background-color: #f0f0f0; /* Second hover color */
+}
+
+/* Active line with 2 dots at end */
+.nav-links li a.active {
+    color: #F1C40F;
+    font-weight: bold;
+}
+.user-icons {
+    display: flex;
+    align-items: center;
+     font-size: 1.4rem;
+}
+
+.profile-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.user-icons a {
+    color: black;
+    font-size: 20px;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.user-icons a:hover {
+    color: #F1C40F;
+}
+
+.hamburger {
+    display: none; 
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    -webkit-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    background-color:black;
+}
+
+/* Second line for search box */
+.navbar-bottom {
+    display: flex;
+    justify-content: center;
+    padding: 10px 5%;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px; /* Max width for centering effect */
+    border: 2px solid #F1C40F;
+    border-radius: 10px;
+    overflow: hidden;
+     color:black;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 15px;
+    border: none;
+    color:black;
+    outline: none;
+}
+
+.search-box button {
+    background-color: transparent;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    color: black;
+}
+
+.search-box button i {
+    font-size: 1.4rem;
+    color:black;
+}
+
+
+/* Responsiveness using media queries */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #fff;
+        position: absolute;
+        top: 80px; /* Adjust based on navbar-top height */
+        left: 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+
+    .nav-links li a {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .user-icons {
+        margin-left: auto;
+    }
+
+    .profile-img, .user-icons a {
+        margin-right: 10px;
+    }
+}
+.image-container {
+    /* Ensures the container spans the full width of the viewport */
+    width: 100%;
+    /* Optional: Add some spacing around the container if needed */
+    /* padding: 20px 0; */
+}
+
+.full-width-img {
+    /* Makes the image take the full width of its parent container */
+    width: 100%;
+
+    /* This is crucial for responsiveness: 
+       When the width changes, the height adjusts automatically 
+       to maintain the image's aspect ratio and prevent distortion. */
+    height: auto; 
+
+    /* Ensures the image doesn't have extra space below it (a common issue with images) */
+    display: block; 
+}
+/* Main Container */
+ .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Title styling */
+        .container h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        /* Flexbox for image grid */
+        .image-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap; /* allows wrapping on smaller screens */
+        }
+
+        .image-card {
+            flex: 1 1 22%; /* takes 22% of row, allows small gaps */
+            margin: 10px;
+            box-sizing: border-box;
+        }
+
+        .image-card img {
+            width: 100%; /* makes images responsive */
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .image-card p {
+            margin-top: 10px;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .image-card {
+                flex: 1 1 45%; /* 2 images per row */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .image-card {
+                flex: 1 1 100%; /* 1 image per row */
+            }
+        }
+ .container-1 {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card-wrapper {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 280px;
+    padding: 15px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.image-container {
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+.wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.card h2 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+}
+
+.card p {
+    color: orangered;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.buttons button {
+    padding: 8px 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.shop-now {
+    background-color: #F1C40F;
+    color: black;
+}
+
+.shop-now:hover {
+    background-color: #0056b3;
+}
+
+.customize {
+    background-color: #f0f0f0;
+    color:black;
+    border: 1px solid #ccc;
+}
+
+.customize:hover {
+    background-color: #ddd;
+}
+
+/* Popup Styling */
+.popup {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #F1C40F; /* Green for success */
+    color: black;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+    .card-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        max-width: 90%;
+    }
+}
+.container-2 {
+  width: 100%;
+  max-width: 1400px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: black;
+  margin-bottom: 20px;
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.left, .paragraph, .right {
+  flex: 1;
+  min-width: 200px;
+}
+
+.left {
+  text-align: left;
+  font-size: 1.3rem;
+  color:black;
+}
+
+.paragraph {
+  text-align: justify;
+  font-size: 1.4rem;
+  color: black;
+}
+
+.right img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .left, .paragraph, .right {
+    min-width: 100%;
+  }
+}
+.site-footer {
+    background-color: #F1C40F;
+    color: #fff;
+    padding: 40px 0 20px;
+}
+
+.footer-container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-widgets {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.footer-widget {
+    flex: 1;
+    min-width: 200px; 
+    margin-bottom: 20px;
+    padding-right: 15px;
+}
+
+.footer-logo {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.footer-widget h4 {
+    color: black; /* Brand color for headings */
+    padding-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.footer-widget ul {
+    list-style: none; /* Removes bullet points from lists */
+}
+
+.footer-widget ul li a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    font-size: 1.4rem;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.footer-widget ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-widget p {
+    color: black; 
+     font-size: 1.4rem;
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+.footer-widget p i {
+    margin-right: 10px;
+    color: black;
+     font-size: 1.4rem;
+    text-decoration: none;
+}
+
+/* Social Icons Styling */
+.social-icons a {
+    color: #fff;
+    background-color: black;
+    font-size: 1.4rem;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #007BFF;
+}
+
+/* Footer Bottom Styling */
+.footer-bottom {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 1.4rem;
+    color: black;
+}
+
+.footer-bottom a {
+    color: black;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsiveness (Media Queries) */
+@media screen and (max-width: 768px) {
+    .footer-widgets {
+        flex-direction: column; /* Stacks columns vertically on mobile */
+    }
+    
+    .footer-widget {
+        min-width: 100%;
+        padding-right: 0;
+    }
+    
+    .brand-info {
+        margin-bottom: 30px;
+    }
+
+    .social-icons {
+        margin-top: 15px;
+    }
+}
+/* Main container styling */
+        .product-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 200px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Grid layout for both header and content */
+        .grid-layout {
+            display: grid;
+            /* Defines 4 columns with equal flexible space (1fr) */
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 15px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Header specific styling */
+        .header {
+            font-weight: bold;
+            text-transform: uppercase;
+            background-color: #FFD700;
+            font-size: 1.4rem;
+            color: black;
+        }
+
+        /* Styling for content items */
+        .item-content {
+            display: flex;
+            align-items: center;
+             font-size: 1.4rem;
+        }
+
+        /* Image styling */
+        .product-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+
+        /* Responsiveness: Adjust layout for smaller screens */
+        @media (max-width: 600px) {
+            .grid-layout {
+                /* Stacks items vertically on small screens */
+                grid-template-columns: 1fr;
+                gap: 10px;
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .header {
+                display: none; /* Hide the horizontal header on small screens if desired */
+            }
+            .item-content {
+                justify-content: space-between;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 10px;
+            }
+            /* Add labels next to items for clarity on small screens */
+            .item-content::before {
+                content: attr(data-label);
+                font-weight: bold;
+                margin-right: 10px;
+                color: #555;
+            }
+        }
+  .container-2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem; /* Space between the two sides */
+    margin: 2rem;
+    max-width:1200;
+    margin:0 auto;
+}
+/* Apply Coupon Button (Left Side) */
+.apply-coupon-btn {
+    background-color: #FFD700; /* Yellow color */
+    color: black;
+    border-radius: 30px;
+    margin:60px;
+    padding:20px;
+    font-size: 1.4rem;
+
+}
+
+/* Checkout Button (Right Side) */
+.checkout-btn {
+    background-color: #FFD700; /* Yellow color */
+    color: white;
+    font-size: 1.2rem;
+    border:none;
+
+}
+.order-summary-card {
+    background-color: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    border: 2px solid black;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Ensure it takes a reasonable width, perhaps 35% of the container on large screens */
+    flex: 0 0 35%; 
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+.coupon-section{
+    font-size: 1.4rem;
+    border-radius:30px;
+}
+.coupon-input-group{
+    font-size: 1.4rem;
+    border-radius:30px;
+
+}
+
+.summary-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 1rem 0;
+}
+@media (max-width: 768px) {
+    .container-2 {
+        flex-direction: column; /* Stacks items vertically on small screens */
+    }
+}
+.container-3{
+    background-color: #fff;
+    padding: 20px;
+    max-width: 500px;
+    width: 100%;
+    margin: 20px;
+    margin:0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.payment-option {
+    display: block;
+    cursor: pointer;
+}
+
+.payment-option input {
+    /* Hide the default checkbox */
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    background-color: #f1f1f1;
+}
+
+/* Style when the checkbox is checked */
+.payment-option input:checked + .card {
+    border-color: #F1C40F; /* Highlight color */
+    background-color: #e6f2ff;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #555;
+}
+
+.option-name {
+    font-size: 16px;
+    color: #333;
+}
+
+#submitBtn {
+    width: 60%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #F1C40F;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#submitBtn:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive adjustments */
+@media (min-width: 576px) {
+    .payment-options {
+        /* Stack vertically on small screens, can make horizontal on larger if desired */
+        flex-direction: column;
+    }
+}
+.container-1 {
+    width: 90%; /* Responsive width */
+    max-width: 800px; /* Maximum width for larger screens */
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center; /* Centers inline content like text */
+}
+
+.container-1 h1 {
+    margin-top: 0;
+    color:black;
+    font-size: 2em; /* Responsive font size */
+}
+
+/* Media queries for more specific responsiveness */
+@media (max-width: 600px) {
+    .container-1 {
+        width: 95%; /* Adjust width for smaller screens */
+        padding: 15px;
+    }
+    .container-1 h1 {
+        font-size: 1.5em; /* Adjust font size for smaller screens */
+    }
+}
+.container-4 {
+    display: flex;
+    max-width: 1400px;
+    width: 100%;
+    margin:0 auto;
+    overflow: hidden;
+}
+
+/* Left side styling (image) */
+.left-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Right side styling (form) */
+.right-container {
+    flex: 1;
+    padding: 30px;
+}
+
+.form-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-box {
+    margin-bottom: 15px;
+}
+
+.input-box label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    font-size: 16px;
+}
+
+button#proceed-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #F1C40F;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+button#proceed-button:hover {
+    background-color: #0056b3;
+}
+
+/* Pop-up styling */
+.popup-message {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Responsive design: Stack containers on small screens */
+@media (max-width: 650px) {
+    .container-4 {
+        flex-direction: column;
+    }
+
+    .left-container {
+        padding: 15px;
+    }
+
+    .main-image {
+        max-height: 200px;
+    }
+
+    .right-container {
+        padding: 20px;
+    }
+} 
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar-top">
+            <div class="brand">
+                <img src="images/logo.png" alt="Logo" class="logo-img">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="about.html"  class="active">About Us</a></li>
+            </ul>
+
+            <div class="user-icons">
+                <a href="profile.html"><img src="images/pp1.png" alt="Profile" class="profile-img"></a> 
+                <a href="wishlist.html"><i class="fas fa-heart"></i></a> <!-- Wishlist Icon -->
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a> <!-- Cart Icon -->
+                <a href="bell.html"><i class="fas fa-bell"></i></a> <!-- Notification Icon -->
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+
+        <nav class="navbar-bottom">
+            <form class="search-box">
+                <input type="text" placeholder="personalized gifts">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </nav>
+    </header>
+
+    <div class="container-1">
+        <h1>Payment Selection</h1>
+    </div>
+
+     <div class="product-container">
+        <!-- Header Row -->
+        <div class="grid-layout header">
+            <div>Product</div>
+            <div>Name</div>
+            <div>Quantity</div>
+            <div>Amount</div>
+        </div>
+
+        <!-- Content Row 1 -->
+        <div class="grid-layout">
+            <div class="item-content" data-label="Product:">
+                <img src="images/image 35.png" alt="Product Image" class="product-img">
+            </div>
+            <div class="item-content" data-label="Name:">The picture Frame Set</div>
+            <div class="item-content" data-label="Quantity:">1</div>
+            <div class="item-content" data-label="Amount:">$1000</div>
+        </div>
+    </div>
+
+
+    <div class="container-2">
+     
+    </div>
+    <div class="container-3">
+        <h1>Select Payment Method</h1>
+        <div class="payment-options">
+            <!-- Option 1: GPay -->
+            <label class="payment-option">
+                <input type="checkbox" name="payment" value="gpay">
+                <div class="card">
+                    <span class="logo">GPay</span>
+                    <span class="option-name">Google Pay</span>
+                </div>
+            </label>
+
+            <!-- Option 2: PhonePe -->
+            <label class="payment-option">
+                <input type="checkbox" name="payment" value="phonepe">
+                <div class="card">
+                    <span class="logo">PP</span>
+                    <span class="option-name">PhonePe</span>
+                </div>
+            </label>
+
+            <!-- Option 3: Paytm -->
+            <label class="payment-option">
+                <input type="checkbox" name="payment" value="paytm">
+                <div class="card">
+                    <span class="logo">Paytm</span>
+                    <span class="option-name">Paytm</span>
+                </div>
+            </label>
+        </div>
+        <button id="submitBtn">Proceed to Pay</button>
+    </div>
+   <br><br>
+    <!-- Right side: Order Summary Card -->
+    <div class="order-summary-card">
+        <h2 class="summary-title">Order Summary</h2>
+
+        <div class="summary-items">
+            <div class="item-row">
+                <span>Items (1)</span>
+                <span>1</span>
+            </div>
+            <div class="item-row">
+                <span>Subtotal</span>
+                <span>Rs.1200</span>
+            </div>
+            <div class="item-row">
+                <span>Shipping</span>
+                <span>Rs.00.0</span>
+            </div>
+            <div class="item-row">
+                <span>Taxes</span>
+                <span>Rs.00.0</span>
+            </div>
+            <div class="item-row discount-row">
+                <span>Coupon Discount</span>
+                <span>Rs.200</span>
+            </div>
+        </div>
+        
+        <hr class="summary-divider">
+
+        <div class="total-section">
+            <span class="total-label">Total</span>
+            <span class="total-price">Rs.1000</span>
+        </div>
+
+        <button class="checkout-btn"> Proceed to Checkout</button>
+    </div>
+</div>
+
+    
+    <br><br>
+
+
+      <div class="container-4">
+        <div class="left-container">
+            <img src="images/image 35.png" alt="Placeholder Image" class="main-image">
+        </div>
+
+     
+        <div class="right-container">
+            <div class="form-container">
+                <h2>Enter Details</h2>
+                <div class="input-box">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <!-- UPI ID Field -->
+                <div class="input-box">
+                    <label for="upi-id">UPI ID</label>
+                    <input type="text" id="upi-id" placeholder="Enter your UPI ID" required>
+                </div>
+
+                <!-- Proceed Button -->
+                <button id="proceed-button">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Pop-up Message -->
+    <div id="popup" class="popup-message">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <h3>Success!</h3>
+            <p>Your details have been submitted successfully.</p>
+        </div>
+    </div>
+
+     
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-widgets">
+
+                <div class="footer-widget brand-info">
+                    <img src="images/fl.png" alt="Company Logo" class="footer-logo">
+                    
+                </div>
+
+                <!-- Customer Service -->
+                <div class="footer-widget">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">My account</a></li>
+                        <li><a href="#">Checkup</a></li>
+                        <li><a href="#">Return</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="footer-widget">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        <li><a href="#">Contact us </a></li>
+                        <li><a href="#">Career</a></li>
+    
+                    </ul>
+                </div>
+
+                <!-- Our Information -->
+                <div class="footer-widget">
+                    <h4>Our Information</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Customer Feed back</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="footer-widget">
+                    <h4>Contact Details</h4>
+                    <p><i class="fa fa-map-marker-alt"></i>12, north city-001</p>
+                    <p><i class="fa fa-phone"></i> +123-456-789</p>
+                    <p><i class="fa fa-envelope"></i>Vibeygif@gmail.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Section -->
+            <div class="footer-bottom">
+                <p>&copy;2025 Giftey.co. <span id="year"></span> All rights reserved. <br> Terms & Conditions || Privacy policy</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const submitBtn = document.getElementById('submitBtn');
+    const checkboxes = document.querySelectorAll('input[name="payment"]');
+
+    submitBtn.addEventListener('click', () => {
+        let selectedMethod = null;
+        checkboxes.forEach(checkbox => {
+            if (checkbox.checked) {
+                selectedMethod = checkbox.value;
+            }
+        });
+
+        if (selectedMethod) {
+            alert(`Proceeding with: ${selectedMethod}`);
+            // Add your payment processing logic here
+        } else {
+            alert('Please select a payment method.');
+        }
+    });
+
+    // Optional: Ensure only one checkbox can be selected at a time
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                checkboxes.forEach(otherCheckbox => {
+                    if (otherCheckbox !== this) {
+                        otherCheckbox.checked = false;
+                    }
+                });
+            }
+        });
+    });
+});
+    </script>
+    <script>
+        // Get references to the button and pop-up elements
+const proceedButton = document.getElementById('proceed-button');
+const popup = document.getElementById('popup');
+const nameInput = document.getElementById('name');
+const upiIdInput = document.getElementById('upi-id');
+
+// Function to show the pop-up
+function showPopup() {
+    // Basic validation
+    if (nameInput.value.trim() === '' || upiIdInput.value.trim() === '') {
+        alert('Please fill in all fields.');
+        return;
+    }
+    popup.style.display = 'flex';
+}
+
+// Function to close the pop-up
+function closePopup() {
+    popup.style.display = 'none';
+    // Optional: clear inputs after success
+    nameInput.value = '';
+    upiIdInput.value = '';
+}
+
+// Event listener for the proceed button click
+proceedButton.addEventListener('click', showPopup);
+
+// Close the pop-up if the user clicks outside of the content area
+window.onclick = function(event) {
+    if (event.target == popup) {
+        closePopup();
+    }
+}
+    </script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

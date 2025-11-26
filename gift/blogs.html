@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Gift</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            font-family: 'poppins';
+        }  
+header {
+    background-color: #fff;
+    height:300px;
+}
+
+.navbar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    flex-wrap: wrap;
+}
+.logo-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Optional: if you want the logo to be round */
+    margin-top: 5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.nav-links li a {
+    color: black;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+/* Double color change on hover */
+.nav-links li a:hover {
+    color: #007bff; /* First hover color */
+    background-color: #f0f0f0; /* Second hover color */
+}
+
+/* Active line with 2 dots at end */
+.nav-links li a.active {
+    color: #F1C40F;
+    font-weight: bold;
+}
+.user-icons {
+    display: flex;
+    align-items: center;
+     font-size: 1.4rem;
+}
+
+.profile-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.user-icons a {
+    color: black;
+    font-size: 20px;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.user-icons a:hover {
+    color: #F1C40F;
+}
+
+.hamburger {
+    display: none; 
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    -webkit-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    background-color:black;
+}
+
+/* Second line for search box */
+.navbar-bottom {
+    display: flex;
+    justify-content: center;
+    padding: 10px 5%;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px; /* Max width for centering effect */
+    border: 2px solid #F1C40F;
+    border-radius: 10px;
+    overflow: hidden;
+     color:black;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 15px;
+    border: none;
+    color:black;
+    outline: none;
+}
+
+.search-box button {
+    background-color: transparent;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    color: black;
+}
+
+.search-box button i {
+    font-size: 1.4rem;
+    color:black;
+}
+
+
+/* Responsiveness using media queries */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #fff;
+        position: absolute;
+        top: 80px; /* Adjust based on navbar-top height */
+        left: 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+
+    .nav-links li a {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .user-icons {
+        margin-left: auto;
+    }
+
+    .profile-img, .user-icons a {
+        margin-right: 10px;
+    }
+}
+.image-container {
+    /* Ensures the container spans the full width of the viewport */
+    width: 100%;
+    /* Optional: Add some spacing around the container if needed */
+    /* padding: 20px 0; */
+}
+
+.full-width-img {
+    /* Makes the image take the full width of its parent container */
+    width: 100%;
+
+    /* This is crucial for responsiveness: 
+       When the width changes, the height adjusts automatically 
+       to maintain the image's aspect ratio and prevent distortion. */
+    height: auto; 
+
+    /* Ensures the image doesn't have extra space below it (a common issue with images) */
+    display: block; 
+}
+/* Main Container */
+ .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Title styling */
+        .container h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        /* Flexbox for image grid */
+        .image-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap; /* allows wrapping on smaller screens */
+        }
+
+        .image-card {
+            flex: 1 1 22%; /* takes 22% of row, allows small gaps */
+            margin: 10px;
+            box-sizing: border-box;
+        }
+
+        .image-card img {
+            width: 100%; /* makes images responsive */
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .image-card p {
+            margin-top: 10px;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .image-card {
+                flex: 1 1 45%; /* 2 images per row */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .image-card {
+                flex: 1 1 100%; /* 1 image per row */
+            }
+        }
+ .container-1 {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card-wrapper {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 280px;
+    padding: 15px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.image-container {
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+.wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.card h2 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+}
+
+.card p {
+    color: orangered;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.buttons button {
+    padding: 8px 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.shop-now {
+    background-color: #F1C40F;
+    color: black;
+}
+
+.shop-now:hover {
+    background-color: #0056b3;
+}
+
+.customize {
+    background-color: #f0f0f0;
+    color:black;
+    border: 1px solid #ccc;
+}
+
+.customize:hover {
+    background-color: #ddd;
+}
+
+/* Popup Styling */
+.popup {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #F1C40F; /* Green for success */
+    color: black;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+    .card-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        max-width: 90%;
+    }
+}
+.container-2 {
+  width: 100%;
+  max-width: 1400px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: black;
+  margin-bottom: 20px;
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.left, .paragraph, .right {
+  flex: 1;
+  min-width: 200px;
+}
+
+.left {
+  text-align: left;
+  font-size: 1.3rem;
+  color:black;
+}
+
+.paragraph {
+  text-align: justify;
+  font-size: 1.4rem;
+  color: black;
+}
+
+.right img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .left, .paragraph, .right {
+    min-width: 100%;
+  }
+}
+.site-footer {
+    background-color: #F1C40F;
+    color: #fff;
+    padding: 40px 0 20px;
+}
+
+.footer-container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-widgets {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.footer-widget {
+    flex: 1;
+    min-width: 200px; 
+    margin-bottom: 20px;
+    padding-right: 15px;
+}
+
+.footer-logo {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.footer-widget h4 {
+    color: black; /* Brand color for headings */
+    padding-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.footer-widget ul {
+    list-style: none; /* Removes bullet points from lists */
+}
+
+.footer-widget ul li a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    font-size: 1.4rem;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.footer-widget ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-widget p {
+    color: black; 
+     font-size: 1.4rem;
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+.footer-widget p i {
+    margin-right: 10px;
+    color: black;
+     font-size: 1.4rem;
+    text-decoration: none;
+}
+
+/* Social Icons Styling */
+.social-icons a {
+    color: #fff;
+    background-color: black;
+    font-size: 1.4rem;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #007BFF;
+}
+
+/* Footer Bottom Styling */
+.footer-bottom {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 1.4rem;
+    color: black;
+}
+
+.footer-bottom a {
+    color: black;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsiveness (Media Queries) */
+@media screen and (max-width: 768px) {
+    .footer-widgets {
+        flex-direction: column; /* Stacks columns vertically on mobile */
+    }
+    
+    .footer-widget {
+        min-width: 100%;
+        padding-right: 0;
+    }
+    
+    .brand-info {
+        margin-bottom: 30px;
+    }
+
+    .social-icons {
+        margin-top: 15px;
+    }
+}
+.faq-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    border:2px solid #F1C40F;
+    margin:0 auto;
+    max-width: 1200px; /* Limit max width for better readability on large screens */
+}
+
+h1 {
+    text-align: center;
+    color: black;
+    margin-bottom: 30px;
+}
+
+.faq-item {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden; /* Hide overflowing content during animation */
+}
+
+.faq-toggle {
+    display: none; /* Hide the default checkbox */
+}
+
+.faq-question {
+    display: block;
+    background-color: #F1C40F;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    color: black;
+    position: relative;
+}
+
+.faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5em;
+    transition: transform 0.3s ease;
+}
+
+.faq-toggle:checked + .faq-question::after {
+    content: '-';
+    transform: translateY(-50%) rotate(180deg); /* Rotate for a smooth animation */
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background-color: #f9f9f9;
+    padding: 0 20px; /* Initial padding is 0 */
+}
+
+.faq-toggle:checked + .faq-question + .faq-answer {
+    max-height: 200px; /* Adjust as needed for your answer content */
+    padding: 15px 20px; /* Add padding when expanded */
+}
+
+.faq-answer p {
+    margin: 0;
+    color: black;
+    line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .faq-container {
+        padding: 20px;
+    }
+
+    .faq-question {
+        padding: 12px 15px;
+        font-size: 0.95em;
+    }
+
+    .faq-question::after {
+        right: 15px;
+        font-size: 1.2em;
+    }
+
+    .faq-answer {
+        padding: 0 15px;
+    }
+
+    .faq-toggle:checked + .faq-question + .faq-answer {
+        padding: 12px 15px;
+    }
+}
+/* Main Container: Uses Flexbox for responsiveness */
+.container {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on small screens */
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Content Section: Takes 50% width on large screens */
+.content {
+    flex: 1 1 50%; /* Grow, shrink, initial size */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically center content */
+}
+
+/* Title Styling */
+.title-section h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: #F1C40F;
+}
+
+/* Paragraph Styling */
+.title-section p {
+    color: black;
+    line-height: 1.5;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+/* Read More Link Styling (Red Color & Arrow) */
+.read-more-link {
+    color: #ff0000; /* Red color */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.6rem;
+    display: inline-flex; /* Align text and arrow icon */
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.read-more-link:hover {
+    color: #cc0000; /* Darker red on hover */
+}
+
+/* Image Section: Takes 50% width on large screens */
+.image-section {
+    flex: 1 1 50%; /* Grow, shrink, initial size */
+    display: flex;
+    overflow: hidden;
+}
+
+.image-section img {
+    width: 40%;
+    height: 600px;
+    margin: auto;
+    align-items: center;
+    object-fit: cover; /* Ensures image covers area without stretching */
+    display: block;
+}
+
+/* Responsive Breakpoint: Stack content on smaller screens */
+@media (max-width: 768px) {
+    .content, .image-section {
+        flex: 1 1 100%; /* Full width on mobile/tablet */
+    }
+
+    /* Reverse the order on mobile so the content appears above the image */
+    .container {
+        flex-direction: column;
+    }
+}
+.container-2 {
+    display: flex;
+    justify-content: space-around; /* Distributes space between images */
+    gap: 10px; /* Adds space between the image wrappers */
+    flex-wrap: wrap; /* Allows items to wrap to a new line if needed */
+}
+
+.image-wrapper {
+    flex: 1; /* Each wrapper takes up equal space */
+    min-width: 150px; /* Minimum width before wrapping or shrinking too much */
+    box-sizing: border-box; /* Includes padding/border in the element's total width */
+}
+
+.image-wrapper img {
+    width: 100%; /* Image takes the full width of its wrapper */
+    height: auto; /* Maintains aspect ratio */
+    display: block; /* Removes extra space below the image */
+    border-radius: 8px; /* Optional: adds rounded corners */
+}
+
+/* Media query for responsiveness: stack images on screens smaller than 600px */
+@media (max-width: 600px) {
+    .container-2 {
+        flex-direction: column; /* Stacks the images vertically */
+    }
+
+    .image-wrapper {
+        min-width: 100%; /* Ensures each image takes full width when stacked */
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar-top">
+            <div class="brand">
+                <img src="images/logo.png" alt="Logo" class="logo-img">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blogs.html"  class="active">Blogs</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="about.html" >About Us</a></li>
+            </ul>
+
+            <div class="user-icons">
+                <a href="profile.html"><img src="images/pp1.png" alt="Profile" class="profile-img"></a> 
+                <a href="wishlist.html"><i class="fas fa-heart"></i></a> <!-- Wishlist Icon -->
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a> <!-- Cart Icon -->
+                <a href="bell.html"><i class="fas fa-bell"></i></a> <!-- Notification Icon -->
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+
+        <nav class="navbar-bottom">
+            <form class="search-box">
+                <input type="text" placeholder="personalized gifts">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </nav>
+    </header>
+
+     <div class="image-container">
+       <img src="images/b1.png" alt="A descriptive alt text for the image" class="full-width-img"></a> 
+    </div>
+    <br><br>
+
+
+    <div class="container">
+    <div class="content">
+        <div class="title-section">
+            <h1>Ultimate Holiday Gift Guide 2025: 50+ Ideas for Everyone</h1>
+            <p>The holiday season is here, and finding the perfect gift can feel overwhelming.
+            Wheather you're shopping for family, friends, or colleagues, our comprehensive guide has something special for everyone on your list.
+            Holiday GiftGift Guide
+            </p>
+            <a href="#" class="read-more-link">
+                Read More &rarr;
+            </a>
+        </div>
+    </div>
+    <div class="image-section">
+        <img src="images/image 25.png" alt="Description of the image">
+    </div>
+</div>
+
+ <div class="container-2">
+        <div class="image-wrapper">
+            <img src="images/bb1.png" alt="Description of image 1">
+        </div>
+        <div class="image-wrapper">
+            <img src="images/bb2.png" alt="Description of image 2">
+        </div>
+        <div class="image-wrapper">
+            <img src="images/bb3.png" alt="Description of image 3">
+        </div>
+    </div>
+     
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-widgets">
+
+                <div class="footer-widget brand-info">
+                    <img src="images/fl.png" alt="Company Logo" class="footer-logo">
+                    
+                </div>
+
+                <!-- Customer Service -->
+                <div class="footer-widget">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">My account</a></li>
+                        <li><a href="#">Checkup</a></li>
+                        <li><a href="#">Return</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="footer-widget">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        <li><a href="#">Contact us </a></li>
+                        <li><a href="#">Career</a></li>
+    
+                    </ul>
+                </div>
+
+                <!-- Our Information -->
+                <div class="footer-widget">
+                    <h4>Our Information</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Customer Feed back</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="footer-widget">
+                    <h4>Contact Details</h4>
+                    <p><i class="fa fa-map-marker-alt"></i>12, north city-001</p>
+                    <p><i class="fa fa-phone"></i> +123-456-789</p>
+                    <p><i class="fa fa-envelope"></i>Vibeygif@gmail.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Section -->
+            <div class="footer-bottom">
+                <p>&copy;2025 Giftey.co. <span id="year"></span> All rights reserved. <br> Terms & Conditions || Privacy policy</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
